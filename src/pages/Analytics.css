@@ -1,0 +1,40 @@
+/* ── Analytics Skeleton ── */
+.analytics-skeleton {
+  padding: 16px;
+  background: #f1f5f9;
+  min-height: 100%;
+}
+
+.analytics-skel-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.analytics-skel-kpi {
+  height: 96px;
+  border-radius: 14px;
+}
+
+.analytics-skel-chart {
+  height: 220px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.analytics-skel-chart-sm {
+  height: 140px;
+}
+
+/* ── Analytics page styles ── */
+.analytics-toolbar {
+  --background: #0f172a;
+  --border-color: transparent;
+  --color: white;
+}
+
+.analytics-seg-toolbar {
+  --background: #0f172a;
+  --border-color: rgba(255,255,255,0.08);
+}

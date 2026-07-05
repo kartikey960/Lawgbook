@@ -1,0 +1,36 @@
+/* ── CaseDetail Skeleton ── */
+.cd-skeleton {
+  padding: 16px;
+  background: #f1f5f9;
+  min-height: 100%;
+}
+
+.cd-skel-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.cd-skel-title {
+  height: 18px;
+  width: 55%;
+  margin-bottom: 16px;
+  border-radius: 6px;
+}
+
+.cd-skel-subtitle {
+  height: 13px;
+  width: 35%;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.cd-skel-row {
+  height: 44px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.cd-skel-row:last-child { margin-bottom: 0; }

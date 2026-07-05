@@ -1,0 +1,88 @@
+/* Only rendered on mobile — hidden on desktop via media query */
+.bnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.07);
+  z-index: 9000;
+  /* respect iPhone notch */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 768px) {
+  .bnav { display: none; }
+}
+
+/* Tab button */
+.bnav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 0;
+  color: #94a3b8;
+  transition: color 0.15s;
+  min-height: 44px;
+}
+
+.bnav-item.bnav-active {
+  color: #2563eb;
+}
+
+.bnav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.bnav-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* Active indicator dot above icon */
+.bnav-item.bnav-active .bnav-icon::before {
+  display: none;
+}
+
+/* Center Add button */
+.bnav-add-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.bnav-add-btn {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+  margin-bottom: 6px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.bnav-add-wrap:active .bnav-add-btn {
+  transform: scale(0.93);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}

@@ -1,0 +1,680 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.lp-content {
+  --background: #faf8f4;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1a1108;
+}
+
+/* ── Navbar ── */
+.lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(12, 9, 4, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.14);
+}
+
+.lp-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.lp-nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.lp-nav-logo-img {
+  height: 38px;
+  width: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.lp-nav-links {
+  display: flex;
+  gap: 2rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.lp-nav-links a {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  transition: color 0.2s;
+}
+
+.lp-nav-links a:hover { color: #c9a84c; }
+
+.lp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lp-nav-login {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+
+.lp-nav-login:hover { color: white; }
+
+.lp-nav-cta {
+  background: #c9a84c;
+  color: #12090a;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 9px 20px;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.1px;
+}
+
+.lp-nav-cta:hover {
+  background: #d4b55a;
+  transform: translateY(-1px);
+}
+
+/* ── Hero ── */
+.lp-hero {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center 30%;
+  overflow: hidden;
+}
+
+.lp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 6, 2, 0.55) 0%,
+    rgba(8, 6, 2, 0.70) 55%,
+    rgba(8, 6, 2, 0.88) 100%
+  );
+}
+
+.lp-hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 760px;
+  padding: 0 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeUp 0.9s ease both;
+}
+
+.lp-hero-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.38);
+  border-radius: 100px;
+  color: #c9a84c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.lp-hero-title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+  font-weight: 800;
+  color: white;
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  margin: 0 0 24px;
+}
+
+.lp-hero-sub {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.58);
+  line-height: 1.75;
+  margin: 0 0 40px;
+  font-weight: 400;
+  max-width: 600px;
+}
+
+.lp-hero-btns {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Shared button styles */
+.lp-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #c9a84c;
+  color: #12090a;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.1px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.32);
+  white-space: nowrap;
+}
+
+.lp-btn-gold:hover {
+  background: #d4b55a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201, 168, 76, 0.42);
+}
+
+.lp-btn-gold:active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.lp-btn-dark {
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.22);
+}
+
+.lp-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  padding: 13px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+
+.lp-btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: white;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Stats bar */
+.lp-hero-stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  background: rgba(8, 6, 2, 0.65);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(201, 168, 76, 0.18);
+  padding: 22px 0;
+}
+
+.lp-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 52px;
+}
+
+.lp-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #c9a84c;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.lp-stat-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.lp-stat-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(201, 168, 76, 0.18);
+  flex-shrink: 0;
+}
+
+/* ── Shared section helpers ── */
+.lp-section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.lp-rel { position: relative; z-index: 1; }
+
+.lp-section-hdr {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.lp-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #9e8a6e;
+  margin-bottom: 14px;
+}
+
+.lp-label-gold { color: #c9a84c; }
+
+.lp-section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 800;
+  color: #1a1108;
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+  margin: 0 0 16px;
+}
+
+.lp-white { color: white !important; }
+
+.lp-section-sub {
+  font-size: 1.07rem;
+  color: #7a6b58;
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+.lp-muted { color: rgba(255, 255, 255, 0.48) !important; }
+
+/* ── Features ── */
+.lp-features {
+  padding: 100px 0;
+  background: #faf8f4;
+}
+
+.lp-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.lp-feat-card {
+  background: white;
+  border: 1px solid #ece6dc;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lp-feat-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 24px 52px rgba(26, 17, 8, 0.10);
+}
+
+.lp-feat-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #0b1022;
+}
+
+.lp-feat-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.lp-feat-card:hover .lp-feat-img-wrap img {
+  transform: scale(1.04);
+}
+
+.lp-feat-body {
+  padding: 24px;
+}
+
+.lp-feat-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a1108;
+  margin: 0 0 10px;
+}
+
+.lp-feat-body p {
+  font-size: 0.94rem;
+  color: #7a6b58;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── How It Works ── */
+.lp-how {
+  position: relative;
+  padding: 120px 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.lp-how-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 5, 2, 0.86);
+}
+
+.lp-steps {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.lp-step {
+  text-align: center;
+  padding: 40px 32px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(201, 168, 76, 0.14);
+  border-radius: 20px;
+}
+
+.lp-step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #c9a84c;
+  opacity: 0.7;
+  line-height: 1;
+  margin-bottom: 24px;
+  display: block;
+}
+
+.lp-step h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 12px;
+}
+
+.lp-step p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.lp-step-arrow {
+  font-size: 1.4rem;
+  color: rgba(201, 168, 76, 0.28);
+  flex-shrink: 0;
+  text-align: center;
+  padding: 0 16px;
+  line-height: 1;
+}
+
+/* ── Split section ── */
+.lp-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 640px;
+}
+
+.lp-split-photo {
+  overflow: hidden;
+}
+
+.lp-split-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.lp-split-text {
+  background: #faf8f4;
+  padding: 96px 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lp-split-text .lp-label {
+  color: #9e8a6e;
+  margin-bottom: 16px;
+}
+
+.lp-split-text .lp-section-title {
+  margin-bottom: 20px;
+}
+
+.lp-split-text > p {
+  font-size: 1.02rem;
+  color: #7a6b58;
+  line-height: 1.82;
+  margin: 0 0 32px;
+}
+
+.lp-split-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lp-split-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.96rem;
+  color: #3d2f1e;
+  font-weight: 500;
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid #ece6dc;
+  border-radius: 10px;
+}
+
+/* ── CTA section ── */
+.lp-cta {
+  position: relative;
+  padding: 150px 0;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+}
+
+.lp-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 4, 2, 0.68);
+}
+
+.lp-cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.lp-cta-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  font-weight: 800;
+  color: white;
+  line-height: 1.12;
+  margin: 0 0 20px;
+}
+
+.lp-cta-sub {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.58);
+  line-height: 1.75;
+  margin: 0 0 44px;
+}
+
+/* ── Footer ── */
+.lp-footer {
+  background: #0a0702;
+  border-top: 1px solid rgba(201, 168, 76, 0.14);
+  padding: 40px 0;
+  text-align: center;
+}
+
+.lp-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lp-footer-logo-img {
+  height: 44px;
+  width: auto;
+  border-radius: 10px;
+  display: block;
+  opacity: 0.9;
+}
+
+.lp-footer-copy {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0;
+}
+
+.lp-footer-copy strong {
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+}
+
+/* ── Section spacer ── */
+.lp-spacer {
+  height: 80px;
+  background: #faf8f4;
+}
+
+/* ── Animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .lp-feat-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .lp-split {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-split-photo {
+    height: 320px;
+  }
+
+  .lp-split-text {
+    padding: 48px 32px;
+  }
+
+  .lp-steps {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin: 0 auto;
+    gap: 16px;
+  }
+
+  .lp-step-arrow {
+    text-align: center;
+    padding: 4px 0;
+    transform: rotate(90deg);
+  }
+
+  .lp-stat {
+    padding: 0 28px;
+  }
+
+  .lp-nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-hero-stats {
+    flex-wrap: wrap;
+    gap: 8px 0;
+    padding: 18px 16px;
+  }
+
+  .lp-stat {
+    width: 50%;
+    padding: 10px 0;
+  }
+
+  .lp-stat-divider {
+    display: none;
+  }
+
+  .lp-hero-title {
+    font-size: 2.4rem;
+  }
+
+  .lp-features,
+  .lp-how {
+    padding: 72px 0;
+  }
+
+  .lp-cta {
+    padding: 80px 0;
+  }
+}

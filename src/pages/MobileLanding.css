@@ -1,0 +1,191 @@
+/* ── Photo slider ── */
+.ml-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ml-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.ml-slide.ml-slide-active {
+  opacity: 1;
+}
+
+.ml-root {
+  min-height: 100%;
+  background-color: #0b0e1a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 24px 48px;
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.ml-root.ml-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dark overlay over the slider */
+.ml-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 4, 2, 0.62) 0%,
+    rgba(5, 4, 2, 0.72) 50%,
+    rgba(5, 4, 2, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+/* All content sits above the slider and overlay */
+.ml-logo-wrap,
+.ml-features,
+.ml-cta {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Logo section ── */
+.ml-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-top: 20px;
+  animation: mlSlideUp 0.6s ease 0.1s both;
+}
+
+.ml-logo-badge {
+  background: white;
+  border-radius: 18px;
+  padding: 14px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.ml-logo-img {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+.ml-tagline {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* ── Feature list ── */
+.ml-features {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: mlSlideUp 0.6s ease 0.2s both;
+}
+
+.ml-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 13px 15px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: mlSlideUp 0.5s ease both;
+}
+
+.ml-feature-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.ml-feature-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 3px;
+}
+
+.ml-feature-desc {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.4;
+}
+
+/* ── CTA buttons ── */
+.ml-cta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: mlSlideUp 0.6s ease 0.5s both;
+}
+
+.ml-btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: #c9a84c;
+  color: #0b0e1a;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.2px;
+  box-shadow: 0 6px 24px rgba(201, 168, 76, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.ml-btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 12px rgba(201, 168, 76, 0.3);
+  background: #b8963f;
+}
+
+.ml-btn-secondary {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.ml-btn-secondary:active {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: white;
+}
+
+@keyframes mlSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
